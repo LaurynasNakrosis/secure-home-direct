@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import Menu from "./Menu";
 // import Menu from './Menu'
 // import { SearchBox } from './SearchBox'
 
@@ -28,20 +29,7 @@ const Header = () => {
               Next Amazona V2
             </Link>
           </div>
-          <ul>
-            <li>
-              <Link className="btn btn-ghost rounded-btn" href="/cart">
-                Cart
-              </Link>
-            </li>
-            <li>
-              <Link className="btn btn-ghost rounded-btn" href="/signin">
-                Sign in
-              </Link>
-            </li>
-          </ul>
-
-          {/* <Menu /> */}
+          <Menu />
         </div>
         {/* <div className="bg-base-300 block md:hidden text-center pb-3">
           <SearchBox />
