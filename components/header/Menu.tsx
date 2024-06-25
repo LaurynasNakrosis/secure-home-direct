@@ -5,16 +5,19 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 const Menu = () => {
-  const { items } = useCartService();
+  const { items, init } = useCartService();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  //const { init } = useCartService();
   const { data: session } = useSession();
   const signoutHandler = () => {
     signOut({ callbackUrl: "/" });
+    init();
+  };
+  const handleClick = () => {
+    (document.activeElement as HTMLElement).blur();
   };
 
   return (
@@ -57,6 +60,9 @@ const Menu = () => {
                       tabIndex={0}
                       className="menu dropdown-content z-[1] p-2 shadow bg-base-300 rounded-box w-52 "
                     >
+                      <li onClick={handleClick}>
+                        <Link href="/order-history">Order history </Link>
+                      </li>
                       <li>
                         <button type="button" onClick={signoutHandler}>
                           Sign out
