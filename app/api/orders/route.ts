@@ -44,8 +44,10 @@ export const POST = auth(async (req: any) => {
       price: dbProductPrices.find((x) => x._id === x._id).price,
       _id: undefined,
     }));
+
     const { itemsPrice, taxPrice, shippingPrice, totalPrice } =
       calcPrices(dbOrderItems);
+
     const newOrder = new OrderModel({
       items: dbOrderItems,
       itemsPrice,
