@@ -116,7 +116,9 @@ export default function OrderDetails({
               <h2 className="card-title">Payment Method</h2>
               <p>{paymentMethod}</p>
               {isPaid ? (
-                <div className="text-success">Paid at {paidAt}</div>
+                <div className="text-success">
+                  Paid at {paidAt.substring(0, 10)}
+                </div>
               ) : (
                 <div className="text-error">Not Paid</div>
               )}
