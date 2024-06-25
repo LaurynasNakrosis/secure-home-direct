@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import useSWR from "swr";
 import { OrderItem } from "@/lib/models/OrderModel";
-// import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
+import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import toast from "react-hot-toast";
 import { useSession } from "next-auth/react";
 
@@ -66,29 +66,30 @@ export default function OrderDetails({
     paidAt,
   } = data;
 
-  //   function createPayPalOrder() {
-  //     return fetch(`/api/orders/${orderId}/create-paypal-order`, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //     })
-  //       .then((response) => response.json())
-  //       .then((order) => order.id);
-  //   }
-  //   function onApprovePayPalOrder(data: any) {
-  //     return fetch(`/api/orders/${orderId}/capture-paypal-order`, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify(data),
-  //     })
-  //       .then((response) => response.json())
-  //       .then((orderData) => {
-  //         toast.success("Order paid successfully");
-  //       });
-  //   }
+  async function createPayPalOrder() {
+    const response = await fetch(`/api/orders/${orderId}/create-paypal-order`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const order = await response.json();
+    return order.id;
+  }
+  async function onApprovePayPalOrder(data: any) {
+    const response = await fetch(
+      `/api/orders/${orderId}/capture-paypal-order`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    );
+    const orderData = await response.json();
+    toast.success("Order paid successfully");
+  }
 
   return (
     <div>
@@ -190,7 +191,7 @@ export default function OrderDetails({
                   </div>
                 </li>
                 <li></li>
-                {/* {!isPaid && paymentMethod === "PayPal" && (
+                {!isPaid && paymentMethod === "PayPal" && (
                   <PayPalScriptProvider options={{ clientId: paypalClientId }}>
                     <PayPalButtons
                       createOrder={createPayPalOrder}
@@ -198,7 +199,7 @@ export default function OrderDetails({
                     />
                   </PayPalScriptProvider>
                 )}
-                {session?.user.isAdmin && (
+                {/* {session?.user.isAdmin && (
                   <li>
                     <button
                       onClick={() => payOrder()}
