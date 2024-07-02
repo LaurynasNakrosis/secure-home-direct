@@ -1,6 +1,8 @@
 import Link from "next/link";
 import React from "react";
 import Menu from "./Menu";
+import Image from "next/image";
+import CompanyLogo from "../../public/images/PC_Parts_Depot_Logo.jpg";
 // import Menu from './Menu'
 // import { SearchBox } from './SearchBox'
 
@@ -9,7 +11,7 @@ const Header = () => {
     <header>
       <nav>
         <div className="navbar justify-between bg-base-300">
-          <div>
+          <div className="flex flex-row justify-between">
             {/* <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -25,8 +27,16 @@ const Header = () => {
                 ></path>
               </svg>
             </label> */}
+
             <Link href="/" className="btn btn-ghost text-lg">
-              Next Amazona V2
+              <Image
+                className="rounded-full h-12 w-12"
+                src={CompanyLogo}
+                alt=""
+                width={200}
+                height={200}
+              />
+              PC Parts Depot
             </Link>
           </div>
           <Menu />
