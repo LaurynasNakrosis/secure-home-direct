@@ -17,17 +17,21 @@ export const metadata: Metadata = {
 export default async function Home() {
   const featuredProducts = await productServices.getFeatured();
   const latestProducts = await productServices.getLatest();
+
+  //console.log("Featured Products:", featuredProducts); // Log the featured products
+  console.log("Latest Products:", latestProducts); // Log the latest products
+
   return (
     <>
       <div className="w-full carousel rounded-box mt-4">
         {featuredProducts.map((product, index) => (
           <div
-            key={product._id}
+            key={product?.id}
             id={`slide-${index}`}
-            className="carousel-item relative w-full"
+            className="carousel-item relative w-full h-60"
           >
             <Link href={`/product/${product.slug}`}>
-              <img src={product.banner} className="w-full" alt={product.name} />
+              <img src={product.image} className="w-full" alt={product.name} />
             </Link>
 
             <div className="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
