@@ -25,7 +25,7 @@ export default function CartDetails() {
           Cart is empty. <Link href="/">Go shopping</Link>
         </div>
       ) : (
-        <div className="grid md:grid-cols-4 md:gap-5">
+        <div className=" grid md:grid-cols-4 md:gap-5 ">
           <div className="overflow-x-auto md:col-span-3">
             <table className="table">
               <thead>
@@ -41,18 +41,18 @@ export default function CartDetails() {
                     <td>
                       <Link
                         href={`/product/${item.slug}`}
-                        className="flex items-center"
+                        className="flex items-center "
                       >
                         <Image
                           src={item.image}
                           alt={item.name}
-                          width={50}
-                          height={50}
+                          width={60}
+                          height={60}
                         ></Image>
-                        <span className="px-2">{item.name}</span>
+                        <span className="md:px-5">{item.name}</span>
                       </Link>
                     </td>
-                    <td>
+                    <td className=" flex flex-row items-center ">
                       <button
                         className="btn"
                         type="button"
@@ -69,19 +69,19 @@ export default function CartDetails() {
                         +
                       </button>
                     </td>
-                    <td>${item.price}</td>
+                    <td>£{item.price}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <div>
-            <div className="card bg-base-300">
+            <div className="card bg-base-200/60">
               <div className="card-body">
                 <ul>
                   <li>
                     <div className="pb-3 text-xl">
-                      Subtotal ({items.reduce((a, c) => a + c.qty, 0)}) : $
+                      Subtotal ({items.reduce((a, c) => a + c.qty, 0)}) : £
                       {itemsPrice}
                     </div>
                   </li>
