@@ -6,7 +6,7 @@ import HeroCarousel from "@/components/body/HeroCarousel";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: process.env.NEXT_PUBLIC_APP_NAME || "Secure Home Direct",
+  title: process.env.NEXT_PUBLIC_APP_NAME || "PC Parts Depot",
   description:
     process.env.NEXT_PUBLIC_APP_DESC ||
     "Nextjs, Server components, Next auth, daisyui, zustand",
@@ -21,9 +21,10 @@ export default async function Home() {
 
   return (
     <>
+      <h2 className="text-2xl py-2">Recently Bought</h2>
       <HeroCarousel latestProducts={latestProducts} />
       <h2 className="text-2xl py-2">Latest Proucts</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {latestProducts.map((product) => (
           <ProductItem
             product={convertDocToObj(product)}

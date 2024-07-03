@@ -18,10 +18,10 @@ export default function HeroCarousel({ latestProducts }: Props) {
         autoPlay
         infiniteLoop
         showStatus={false}
-        showIndicators={true}
+        showIndicators={false}
         showThumbs={false}
         interval={5000}
-        className="carousel-item relative w-full px-[100px]  lg:px-[400px] bg-white  "
+        className="carousel-item relative w-full px-[100px]  lg:px-[450px] bg-white  "
       >
         {latestProducts.map((product) => (
           <Link key={product._id} href={`/product/${product.slug}`}>
@@ -32,7 +32,7 @@ export default function HeroCarousel({ latestProducts }: Props) {
                   alt={product.name}
                   width={800}
                   height={800}
-                  className=" bg-black h-[350px]  lg:h-[450px] lg:w-[200px]"
+                  className=" bg-black h-[350px]  lg:h-[250px] lg:w-[300px]"
                 />
               ) : (
                 <div className="w-full h-64 bg-gray-200 flex items-center justify-center">

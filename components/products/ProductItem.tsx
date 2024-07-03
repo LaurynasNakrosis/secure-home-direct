@@ -14,7 +14,7 @@ export default function ProductItem({ product }: { product: Product }) {
   // console.log("Normalized Image URL:", normalizedImageUrl);
 
   return (
-    <div className="card bg-base-300 shadow-xl mb-4">
+    <div className="card  shadow-xl mb-4 bg-white">
       <figure>
         <Link href={`/product/${product.slug}`}>
           {product.image ? (
@@ -23,11 +23,6 @@ export default function ProductItem({ product }: { product: Product }) {
               alt={product.name}
               width={640}
               height={640}
-              sizes="100vw"
-              style={{
-                width: "100%",
-                height: "auto",
-              }}
             />
           ) : (
             <div className="w-full h-64 bg-gray-200 flex items-center justify-center">
@@ -36,14 +31,16 @@ export default function ProductItem({ product }: { product: Product }) {
           )}
         </Link>
       </figure>
-      <div className="card-body">
+      <div className="card-body bg-base-300/40">
         <Link href={`/product/${product.slug}`}>
-          <h2 className="card-title font-normal">{product.name}</h2>
+          <h2 className="card-title font-normal text-xs lg:text-sm ">
+            {product.name}
+          </h2>
         </Link>
         {/* <Rating value={product.rating} caption={`(${product.numReviews})`} /> */}
         <p className="mb-2">{product.brand}</p>
         <div className="card-actions flex items-center justify-between">
-          <span className="text-2xl">${product.price}</span>
+          <span className="text-2xl">£{product.price}</span>
         </div>
       </div>
     </div>
