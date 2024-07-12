@@ -33,14 +33,14 @@ export default function ProductItem({ product }: { product: Product }) {
       </figure>
       <div className="card-body bg-base-300/40">
         <Link href={`/product/${product.slug}`}>
-          <h2 className="card-title font-normal text-xs lg:text-sm ">
+          <h2 className="card-title text-black font-normal text-xs lg:text-sm ">
             {product.name}
           </h2>
         </Link>
         {/* <Rating value={product.rating} caption={`(${product.numReviews})`} /> */}
-        <p className="mb-2">{product.brand}</p>
+        <p className="mb-2 text-black">{product.brand}</p>
         <div className="card-actions flex items-center justify-between">
-          <span className="text-2xl">£{product.price}</span>
+          <span className="text-2xl text-black">£{product.price}</span>
         </div>
       </div>
     </div>

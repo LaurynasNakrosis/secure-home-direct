@@ -32,7 +32,7 @@ export default function HeroCarousel({ latestProducts }: Props) {
                   alt={product.name}
                   width={800}
                   height={800}
-                  className=" bg-black h-[350px]  lg:h-[250px] lg:w-[300px]"
+                  className=" bg-black h-[220px]  lg:h-[250px] lg:w-[300px]"
                 />
               ) : (
                 <div className="w-full h-64 bg-gray-200 flex items-center justify-center">
