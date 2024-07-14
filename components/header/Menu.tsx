@@ -30,7 +30,7 @@ const Menu = () => {
         <ul className=" flex  items-center pt-2 sm:pt-0 ">
           <i>
             {mounted && (
-              <label className="border-gray-100/35  btn btn-ghost swap swap-rotate rounded-xl mx-2 ">
+              <label className="border-gray-100/35  btn btn-ghost swap swap-rotate rounded-xl  ">
                 {/* this hidden checkbox controls the state */}
                 <input
                   type="checkbox"
@@ -59,7 +59,7 @@ const Menu = () => {
           </i>
           <li>
             <Link
-              className="border-gray-100/35  btn btn-ghost rounded-xl text-xs sm:text-lg"
+              className="border-gray-100/35  btn btn-ghost rounded-xl text-xs sm:text-lg mx-2"
               href="/cart"
             >
               Cart
