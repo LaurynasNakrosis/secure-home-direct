@@ -10,8 +10,8 @@ const Header = () => {
   return (
     <header>
       <nav>
-        <div className="navbar justify-between bg-base-300">
-          <div className="flex flex-row justify-between items-center">
+        <div className="navbar flex-col sm:flex-row sm:justify-between bg-base-300">
+          <div className="flex flex-row justify-between items-center ">
             {/* <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -28,9 +28,9 @@ const Header = () => {
               </svg>
             </label> */}
 
-            <Link href="/" className="btn btn-ghost text-sm sm:text-lg">
+            <Link href="/" className="my-2 btn btn-ghost text-xl">
               <Image
-                className="rounded-full h-10 w-10 sm:h-12 sm:w-12"
+                className="rounded-full h-12 w-12"
                 src={CompanyLogo}
                 alt=""
                 width={500}
