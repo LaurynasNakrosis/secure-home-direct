@@ -100,7 +100,7 @@ const Menu = () => {
                       <li onClick={handleClick}>
                         <Link href="/profile">Profile</Link>
                       </li>
-                      <li>
+                      <li onClick={handleClick}>
                         <button type="button" onClick={signoutHandler}>
                           Sign out
                         </button>

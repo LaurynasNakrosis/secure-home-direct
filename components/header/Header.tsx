@@ -12,7 +12,7 @@ const Header = () => {
       <nav>
         <div className="navbar justify-between bg-base-300">
           <div className="flex flex-row justify-between">
-            {/* <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
+            <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -26,7 +26,7 @@ const Header = () => {
                   d="M4 6h16M4 12h16M4 18h16"
                 ></path>
               </svg>
-            </label> */}
+            </label>
 
             <Link href="/" className="btn btn-ghost text-lg">
               <Image
