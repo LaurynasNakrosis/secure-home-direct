@@ -14,12 +14,14 @@ import {
   Legend,
   BarElement,
   ArcElement,
+  LineElement,
 } from "chart.js";
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
+  LineElement,
   Title,
   Tooltip,
   Filler,
@@ -32,7 +34,7 @@ export const options = {
   responsive: true,
   plugins: {
     legend: {
-      possition: "top",
+      position: "top",
     },
   },
 };
@@ -42,6 +44,8 @@ const Dashboard = () => {
 
   if (error) return error.message;
   if (!summary) return "Loading...";
+
+  const usersDataExists = Array.isArray(summary.usersData);
 
   const salesData = {
     labels: summary.salesData.map((x: { _id: string }) => x._id),
@@ -72,10 +76,9 @@ const Dashboard = () => {
     ],
   };
   const productsData = {
-    labels: summary.salesData.map((x: { _id: string }) => x._id),
+    labels: summary.productsData.map((x: { _id: string }) => x._id),
     datasets: [
       {
-        fill: true,
         label: "Category",
         data: summary.productsData.map(
           (x: { totalProducts: number }) => x.totalProducts
@@ -99,6 +102,21 @@ const Dashboard = () => {
       },
     ],
   };
+  //   const usersData = usersDataExists
+  //     ? {
+  //         labels: summary.usersData.map((x: { _id: string }) => x._id),
+  //         datasets: [
+  //           {
+  //             label: "Users",
+  //             data: summary.usersData.map(
+  //               (x: { totalUsers: number }) => x.totalUsers
+  //             ),
+  //             borderColor: "rgb(53,162,235)",
+  //             backgroundColor: "rgba(53, 162, 235, 0.5)",
+  //           },
+  //         ],
+  //       }
+  //     : null;
   const usersData = {
     labels: summary.usersData.map((x: { _id: string }) => x._id),
     datasets: [
@@ -112,13 +130,14 @@ const Dashboard = () => {
       },
     ],
   };
+
   return (
     <div>
-      <div className="my-4 stats inline-grid md:flex shadow stats-vertical md:stats-horizontal">
+      <div className="my-4 stats inline-grid md:flex shadow stats-vertical md:stats-horizontal ">
         <div className="stat">
-          <div className="stat-title">sales</div>
+          <div className="stat-title">Sales</div>
           <div className="stat-value text-primary">
-            ${formatNumber(summary.ordersPrice)}
+            £{formatNumber(summary.ordersPrice)}
           </div>
           <div className="stat-desc">
             <Link href="/admin/orders">View Sales</Link>
@@ -130,6 +149,49 @@ const Dashboard = () => {
           <div className="stat-desc">
             <Link href="/admin/orders">View Orders</Link>
           </div>
+        </div>
+        <div className="stat">
+          <div className="stat-title">Products</div>
+          <div className="stat-value text-primary">{summary.productsCount}</div>
+          <div className="stat-desc">
+            <Link href="/admin/orders">View Products</Link>
+          </div>
+        </div>
+        <div className="stat">
+          <div className="stat-title">Users</div>
+          <div className="stat-value text-primary">{summary.usersCount}</div>
+          <div className="stat-desc">
+            <Link href="/admin/orders">View Users</Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        <div>
+          <h2 className="text-xl py-2">Sales Report</h2>
+          <Line data={salesData} />
+        </div>
+        <div>
+          <h2 className="text-xl py-2">Orders Report</h2>
+          <Line data={ordersData} />
+        </div>
+      </div>
+      <div className="grid md:grid-cols-2 gap-4">
+        <div>
+          <h2 className="text-xl py-2">Products Report</h2>
+          <div className="flex items-center justify-center h-80 w-96">
+            <Doughnut data={productsData} />
+          </div>
+        </div>
+        {/* {usersData && (
+          <div>
+            <h2 className="text-xl py-2">Users Report</h2>
+            <Bar data={usersData} />
+          </div>
+        )} */}
+        <div>
+          <h2 className="text-xl py-2">Users Report</h2>
+          <Bar data={usersData} />
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 import { auth } from "@/lib/auth";
 import Link from "next/link";
-import React from "react";
 
 const AdminLayout = async ({
   activeItem = "dashboard",
