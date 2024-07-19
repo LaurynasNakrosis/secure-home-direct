@@ -47,7 +47,7 @@ export const GET = auth(async (...request: any) => {
     { $sort: { _id: 1 } },
   ]);
 
-  const usersData = UserModel.aggregate([
+  const usersData = await UserModel.aggregate([
     {
       $group: {
         _id: { $dateToString: { format: "%Y-%m", date: "$createdAt" } },
