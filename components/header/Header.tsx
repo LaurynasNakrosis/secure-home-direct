@@ -11,13 +11,13 @@ const Header = () => {
     <header>
       <nav>
         <div className="navbar justify-between bg-base-300">
-          <div className="flex flex-row justify-between">
-            <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
+          <div className="flex flex-row justify-between ">
+            <label htmlFor="my-drawer" className=" btn btn-square btn-ghost ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                className="inline-block w-5 h-5 stroke-current"
+                className="inline-block w-5 h-5 stroke-current "
               >
                 <path
                   strokeLinecap="round"
@@ -28,9 +28,12 @@ const Header = () => {
               </svg>
             </label>
 
-            <Link href="/" className="btn btn-ghost text-lg">
+            <Link
+              href="/"
+              className=" btn btn-ghost text-sm sm:text-lg ml-0.5 p-0.5"
+            >
               <Image
-                className="rounded-full h-12 w-12"
+                className="rounded-full h-10 w-10 sm:h-12 sm:w-12"
                 src={CompanyLogo}
                 alt=""
                 width={200}
