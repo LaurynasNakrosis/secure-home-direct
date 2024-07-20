@@ -27,10 +27,11 @@ const Menu = () => {
   return (
     <>
       <div>
-        <ul className="flex items-stretch">
+        <ul className="flex items-center justify-center">
+          {/* items-stretch */}
           <i>
             {mounted && (
-              <label className="swap swap-rotate">
+              <label className="swap swap-rotate  py-1 rounded-lg">
                 {/* this hidden checkbox controls the state */}
                 <input
                   type="checkbox"
@@ -40,7 +41,7 @@ const Menu = () => {
 
                 {/* sun icon */}
                 <svg
-                  className="swap-on fill-current w-10 h-10"
+                  className=" swap-on fill-current   h-6 w-6 sm:w-10 sm:h-10 rounded-lg"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                 >
@@ -49,7 +50,7 @@ const Menu = () => {
 
                 {/* moon icon */}
                 <svg
-                  className="swap-off fill-current w-10 h-10"
+                  className=" swap-off fill-current h-6 w-6 sm:w-10 sm:h-10 rounded-lg"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                 >
@@ -60,10 +61,13 @@ const Menu = () => {
           </i>
 
           <li>
-            <Link className="btn btn-ghost rounded-btn" href="/cart">
+            <Link
+              className=" btn btn-ghost rounded-btn text-xs mx-1 px-2 sm:p-2"
+              href="/cart"
+            >
               Cart
               {mounted && items.length != 0 && (
-                <div className="badge badge-secondary">
+                <div className="badge badge-secondary w-5 h-5 p-0 ">
                   {items.reduce((a, c) => a + c.qty, 0)}{" "}
                 </div>
               )}
@@ -73,8 +77,8 @@ const Menu = () => {
             {session && session.user ? (
               <>
                 <li>
-                  <div className="dropdown dropdown-bottom dropdown-end">
-                    <label tabIndex={0} className="btn btn-ghost rounded-btn">
+                  <div className=" dropdown dropdown-bottom dropdown-end rounded-btn">
+                    <label tabIndex={0} className="btn btn-ghost text-xs px-2">
                       {session.user.name}
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +86,7 @@ const Menu = () => {
                         viewBox="0 0 24 24"
                         strokeWidth={1.5}
                         stroke="currentColor"
-                        className="w-6 h-6"
+                        className=" w-4 h-4 sm:w-6 sm:h-6 "
                       >
                         <path
                           strokeLinecap="round"
@@ -118,7 +122,7 @@ const Menu = () => {
             ) : (
               <li>
                 <button
-                  className="btn btn-ghost rounded-btn"
+                  className="btn btn-ghost rounded-btn text-xs px-2"
                   type="button"
                   onClick={() => signIn()}
                 >
