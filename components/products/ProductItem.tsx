@@ -2,6 +2,7 @@ import { Product } from "@/lib/models/ProductModel";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { Rating } from "./Rating";
 //import { Rating } from './Rating'
 
 export default function ProductItem({ product }: { product: Product }) {
@@ -36,6 +37,7 @@ export default function ProductItem({ product }: { product: Product }) {
           <h2 className="card-title font-normal text-xs lg:text-sm ">
             {product.name}
           </h2>
+          <Rating value={product.rating} caption={`(${product.numReviews})`} />
         </Link>
         {/* <Rating value={product.rating} caption={`(${product.numReviews})`} /> */}
         <p className="mb-2">{product.brand}</p>
