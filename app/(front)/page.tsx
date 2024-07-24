@@ -24,7 +24,7 @@ export default async function Home() {
       <h2 className="text-2xl py-2">Recently Bought Items</h2>
       <HeroCarousel latestProducts={latestProducts} />
       <h2 className="text-2xl py-2">Latest Proucts</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-5">
         {latestProducts.map((product) => (
           <ProductItem
             product={convertDocToObj(product)}

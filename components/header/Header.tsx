@@ -3,6 +3,7 @@ import React from "react";
 import Menu from "./Menu";
 import Image from "next/image";
 import CompanyLogo from "../../public/images/PC_Parts_Depot_Logo.jpg";
+import { SearchBox } from "./SearchBox";
 // import Menu from './Menu'
 // import { SearchBox } from './SearchBox'
 
@@ -44,9 +45,9 @@ const Header = () => {
           </div>
           <Menu />
         </div>
-        {/* <div className="bg-base-300 block md:hidden text-center pb-3">
+        <div className="bg-base-300 block md:hidden text-center pb-3">
           <SearchBox />
-        </div> */}
+        </div>
       </nav>
     </header>
   );
