@@ -36,7 +36,7 @@ export default function OrderDetails({
   const { trigger: deliverOrder, isMutating: isDelivering } = useSWRMutation(
     `/api/orders/${orderId}`,
     async (url) => {
-      const res = await fetch(`${url}/deliver`, {
+      const res = await fetch(`/api/admin/orders/${orderId}/deliver`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -155,7 +155,7 @@ export default function OrderDetails({
                         </Link>
                       </td>
                       <td>{item.qty}</td>
-                      <td>${item.price}</td>
+                      <td>£{item.price}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -171,36 +171,41 @@ export default function OrderDetails({
                 <li>
                   <div className="mb-2 flex justify-between">
                     <div>Items</div>
-                    <div>${itemsPrice}</div>
+                    <div>£{itemsPrice}</div>
                   </div>
                 </li>
                 <li>
                   <div className="mb-2 flex justify-between">
                     <div>Tax</div>
-                    <div>${taxPrice}</div>
+                    <div>£{taxPrice}</div>
                   </div>
                 </li>
                 <li>
                   <div className="mb-2 flex justify-between">
                     <div>Shipping</div>
-                    <div>${shippingPrice}</div>
+                    <div>£{shippingPrice}</div>
                   </div>
                 </li>
                 <li>
                   <div className="mb-2 flex justify-between">
                     <div>Total</div>
-                    <div>${totalPrice}</div>
+                    <div>£{totalPrice}</div>
                   </div>
                 </li>
-                <li></li>
+
                 {!isPaid && paymentMethod === "PayPal" && (
-                  <PayPalScriptProvider options={{ clientId: paypalClientId }}>
-                    <PayPalButtons
-                      createOrder={createPayPalOrder}
-                      onApprove={onApprovePayPalOrder}
-                    />
-                  </PayPalScriptProvider>
+                  <li>
+                    <PayPalScriptProvider
+                      options={{ clientId: paypalClientId }}
+                    >
+                      <PayPalButtons
+                        createOrder={createPayPalOrder}
+                        onApprove={onApprovePayPalOrder}
+                      />
+                    </PayPalScriptProvider>
+                  </li>
                 )}
+
                 {/* {session?.user.isAdmin && (
                   <li>
                     <button
@@ -214,7 +219,7 @@ export default function OrderDetails({
                       Mark as paid
                     </button>
                   </li>
-                )}
+                )} */}
                 {session?.user.isAdmin && (
                   <li>
                     <button
@@ -228,7 +233,7 @@ export default function OrderDetails({
                       Mark as delivered
                     </button>
                   </li>
-                )} */}
+                )}
               </ul>
             </div>
           </div>
