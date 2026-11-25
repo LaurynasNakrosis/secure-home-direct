@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Serve images as-is: the Vercel image optimiser quota on this account is used up
+    unoptimized: true,
     // Define the remote patterns to allow images from specific domains
     remotePatterns: [
       {
