@@ -10,8 +10,8 @@ import Sidebar from "@/components/SideBar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Secure Home Direct",
-  description: "Modern ECommerce Website",
+  title: "PC Parts Depot",
+  description: "An online shop for PC components",
 };
 
 export default function RootLayout({
@@ -32,7 +32,7 @@ export default function RootLayout({
                 <SpeedInsights />
                 <footer className=" footer footer-center p-4 bg-base-300 text-base-content">
                   <p>
-                    Copyright @ 2024 - All right reserved by Secure Home Direct
+                    © 2024 PC Parts Depot. Demo project by Laurynas Nakrosis.
                   </p>
                 </footer>
               </div>

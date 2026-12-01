@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PC Parts Depot
 
-## Getting Started
+An online shop for PC components (graphics cards, processors, memory, storage and more), built with Next.js, TypeScript and MongoDB. Customers can browse by category, search, add parts to a cart, check out with PayPal and track their orders. Admins get a dashboard with sales charts and can manage orders.
 
-First, run the development server:
+> This started from a Next.js e-commerce course project (cart, checkout, auth and PayPal flow). I then extended it with the admin dashboard and order management, search, category navigation, the hero carousel, dark mode and the PC parts catalogue.
+
+## Features
+
+**Shop**
+- Product listing, product pages and category sidebar navigation
+- Search box
+- Hero carousel of featured products
+- Shopping cart with quantity changes, saved in local storage (Zustand)
+- Light and dark themes, responsive layout
+
+**Checkout and accounts**
+- Registration and sign-in with NextAuth (v5), passwords hashed with bcrypt
+- Shipping address and payment method steps
+- PayPal payments (sandbox mode for the demo, so no real money changes hands)
+- Order details and order history pages, plus a user profile page
+
+**Admin**
+- Admin-only routes protected by middleware
+- Dashboard with sales and order charts (Chart.js)
+- Orders list, with "mark as delivered"
+
+## Tech stack
+
+Next.js 14 (App Router) · React 18 · TypeScript · MongoDB with Mongoose · NextAuth v5 · PayPal REST API · Zustand · SWR · React Hook Form · Tailwind CSS with daisyUI · Chart.js · Vercel
+
+## Running it locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Variable | What it's for |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string (MongoDB Atlas free tier works) |
+| `AUTH_SECRET` | Secret used by NextAuth to sign sessions |
+| `PAYPAL_API_URL` | `https://api-m.sandbox.paypal.com` for sandbox testing |
+| `PAYPAL_CLIENT_ID` | PayPal sandbox app client ID |
+| `PAYPAL_APP_SECRET` | PayPal sandbox app secret |
+| `NEXT_PUBLIC_APP_NAME` | Shop name shown in the UI |
+| `NEXT_PUBLIC_APP_DESC` | Short description used in the page metadata |
 
-## Learn More
+Never commit real values. `.env` and `.env*.local` are already in `.gitignore`.
 
-To learn more about Next.js, take a look at the following resources:
+### Demo data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/data.ts` holds the sample catalogue and two demo users:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Email | Password | Role |
+|---|---|---|
+| admin@example.com | 123456 | Admin |
+| user@example.com | 123456 | Customer |
 
-## Deploy on Vercel
+These are for local testing only. Change them before using the shop with real data.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Product images are simple illustrations made for this demo, not photos of the real products.
