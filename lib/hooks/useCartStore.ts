@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { round2 } from "../utils";
+import { addOne, calcPrices, removeOne } from "../pricing";
 import { OrderItem, ShippingAddress } from "../models/OrderModel";
 
 type Cart = {
@@ -55,41 +55,12 @@ export default function useCartService() {
     paymentMethod,
     shippingAddress,
     increase: (item: OrderItem) => {
-      const exist = items.find((x) => x.slug === item.slug);
-      const updatedCartItems = exist
-        ? items.map((x) =>
-            x.slug === item.slug ? { ...exist, qty: exist.qty + 1 } : x
-          )
-        : [...items, { ...item, qty: 1 }];
-
-      const { itemsPrice, shippingPrice, taxPrice, totalPrice } =
-        calcPrice(updatedCartItems);
-      cartStore.setState({
-        items: updatedCartItems,
-        itemsPrice,
-        shippingPrice,
-        taxPrice,
-        totalPrice,
-      });
+      const updatedCartItems = addOne(items, item);
+      cartStore.setState({ items: updatedCartItems, ...calcPrices(updatedCartItems) });
     },
     decrease: (item: OrderItem) => {
-      const exist = items.find((x) => x.slug === item.slug);
-      if (!exist) return;
-      const updatedCartItems =
-        exist.qty === 1
-          ? items.filter((x: OrderItem) => x.slug !== item.slug)
-          : items.map((x) =>
-              x.slug === item.slug ? { ...exist, qty: exist.qty - 1 } : x
-            );
-      const { itemsPrice, shippingPrice, taxPrice, totalPrice } =
-        calcPrice(updatedCartItems);
-      cartStore.setState({
-        items: updatedCartItems,
-        itemsPrice,
-        shippingPrice,
-        taxPrice,
-        totalPrice,
-      });
+      const updatedCartItems = removeOne(items, item);
+      cartStore.setState({ items: updatedCartItems, ...calcPrices(updatedCartItems) });
     },
     saveShippingAddrress: (shippingAddress: ShippingAddress) => {
       cartStore.setState({
@@ -102,20 +73,9 @@ export default function useCartService() {
       });
     },
     clear: () => {
-      cartStore.setState({
-        items: [],
-      });
+      // Reset the totals too, otherwise an emptied cart still shows the old prices
+      cartStore.setState({ items: [], ...calcPrices([]) });
     },
     init: () => cartStore.setState(initialState),
   };
 }
-
-const calcPrice = (items: OrderItem[]) => {
-  const itemsPrice = round2(
-      items.reduce((acc, item) => acc + item.price * item.qty, 0)
-    ),
-    shippingPrice = round2(itemsPrice > 100 ? 0 : 100),
-    taxPrice = round2(Number(0.15 * itemsPrice)),
-    totalPrice = round2(itemsPrice + shippingPrice + taxPrice);
-  return { itemsPrice, shippingPrice, taxPrice, totalPrice };
-};

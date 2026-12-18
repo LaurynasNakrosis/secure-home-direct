@@ -64,3 +64,15 @@ Never commit real values. `.env` and `.env*.local` are already in `.gitignore`.
 These are for local testing only. Change them before using the shop with real data.
 
 Product images are simple illustrations made for this demo, not photos of the real products.
+
+## Testing
+
+```bash
+npm test          # unit tests (Node's built-in test runner)
+npm run typecheck
+npm run lint
+```
+
+GitHub Actions runs all three on every pull request.
+
+The tests cover the pricing rules in `lib/pricing.ts`, which the cart and the orders API share so customers always see the same totals the server charges. Writing them found two bugs, now fixed: the orders API priced every item at the first product's price, and the cart showed £100 shipping while the server charged £10. The server also re-prices every order from the database and rejects unknown products and invalid quantities, so a customer can't change what they pay by editing the request.
